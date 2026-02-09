@@ -1,0 +1,141 @@
+:root {
+  --panel-bg: #f5f1e6;
+  --panel-border: #dfd8c8;
+  --canvas-bg: #f9f8f3;
+  --ink: #2f2c26;
+  --accent: #174c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff 0%, #f5f1e8 48%, #eee8dc 100%);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  padding: 20px 18px;
+  border-right: 1px solid var(--panel-border);
+  background:
+    linear-gradient(180deg, var(--panel-bg) 0%, #f0eadb 100%);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+}
+
+#sideLengthValue {
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  appearance: none;
+  border: 1px solid #bcb4a6;
+  border-radius: 10px;
+  background: #fffef9;
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: #9d9484;
+  background: #fffdf3;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #4a4439;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+}
+
+#tilingCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--canvas-bg);
+  touch-action: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .panel {
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+}
